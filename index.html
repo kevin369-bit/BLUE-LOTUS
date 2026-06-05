@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/ -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Lotus | AI全栈人才寻访</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  font-family: -apple-system, 'SF Pro Display', 'Inter', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  background: #1a1a1f;
+  background-image: radial-gradient(ellipse at 20% 0%, rgba(74,144,217,0.07) 0%, transparent 55%),
+                    radial-gradient(ellipse at 80% 100%, rgba(107,179,240,0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: #E8E8ED;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ===== NAVBAR ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 48px;
+  background: rgba(26, 26, 31, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s ease;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo-text { font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #6BB3F0; }
+.nav-logo-sub { font-size: 11px; color: #666; letter-spacing: 1px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 13px; color: #999; transition: color 0.25s; position: relative; }
+.nav-links a:hover { color: #E8E8ED; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:#4A90D9; transition:width 0.25s; }
+.nav-links a:hover::after { width: 100%; }
+
+.lang-toggle {
+  font-size: 11px; padding: 6px 14px;
+  border: 1px solid rgba(74,144,217,0.35); border-radius: 20px;
+  color: #4A90D9; cursor: pointer; background: transparent;
+  transition: all 0.25s; letter-spacing: 1px; font-family: inherit;
+}
+.lang-toggle:hover { background: rgba(74,144,217,0.1); border-color: #4A90D9; }
+
+.mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; color: #E8E8ED; font-size: 24px; }
+
+/* ===== SECTIONS COMMON ===== */
+.section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #4A90D9; margin-bottom: 16px; }
+.section-title { font-size: clamp(32px, 4vw, 48px); font-weight: 500; line-height: 1.15; margin-bottom: 24px; color: #F5F5F5; }
+.section-desc { font-size: 17px; color: #8888A0; max-width: 600px; line-height: 1.7; }
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  position: relative; padding: 120px 48px 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content:''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(74,144,217,0.08) 0%, transparent 60%);
+  animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+  100% { transform: scale(1.15) translate(-3%, 2%); opacity: 1; }
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-brand { font-size: 56px; font-weight: 300; letter-spacing: 12px; color: #6BB3F0; margin-bottom: 12px; }
+.hero-subtitle { font-size: 18px; color: #8888A0; letter-spacing: 6px; margin-bottom: 36px; }
+.hero-slogan { font-size: clamp(22px, 3vw, 34px); font-weight: 400; color: #F5F5F5; line-height: 1.4; max-width: 700px; margin-bottom: 52px; }
+.hero-slogan span { color: #6BB3F0; }
+.hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 14px 36px; border-radius: 6px; font-size: 14px; font-family: inherit;
+  cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.5px;
+}
+.btn-primary { background: #4A90D9; color: #fff; border: none; }
+.btn-primary:hover { background: #5AA0E9; box-shadow: 0 8px 30px rgba(74,144,217,0.3); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: #E8E8ED; border: 1px solid rgba(255,255,255,0.15); }
+.btn-outline:hover { border-color: #4A90D9; color: #6BB3F0; transform: translateY(-1px); }
+
+/* ===== LAYER CAKE SECTION ===== */
+.layer-section { background: #20202a; }
+.cake-container { margin-top: 60px; position: relative; }
+.cake-stack { display: flex; flex-direction: column; gap: 4px; max-width: 720px; margin: 0 auto; }
+.cake-layer {
+  position: relative; padding: 28px 40px; border-radius: 10px;
+  cursor: default; transition: all 0.35s ease;
+  border: 1px solid rgba(255,255,255,0.06);
+  display: grid; grid-template-columns: 70px 1fr 220px;
+  align-items: center; gap: 20px;
+}
+.cake-layer:hover { transform: translateX(8px); border-color: var(--layer-color); box-shadow: 0 4px 40px rgba(0,0,0,0.4); }
+.cake-layer-num { font-size: 28px; font-weight: 300; opacity: 0.7; color: var(--layer-color); }
+.cake-layer-title { font-size: 18px; font-weight: 500; color: #F5F5F5; }
+.cake-layer-field { font-size: 13px; color: #8888A0; margin-top: 2px; }
+.cake-layer-roles { font-size: 12px; color: #999; text-align: right; line-height: 1.6; opacity: 0; transform: translateX(10px); transition: all 0.3s ease 0.05s; }
+.cake-layer:hover .cake-layer-roles { opacity: 1; transform: translateX(0); }
+
+.l1 { --layer-color: #E85D75; background: linear-gradient(135deg, rgba(232,93,117,0.08), rgba(232,93,117,0.02)); }
+.l2 { --layer-color: #F0993D; background: linear-gradient(135deg, rgba(240,153,61,0.08), rgba(240,153,61,0.02)); }
+.l3 { --layer-color: #4A90D9; background: linear-gradient(135deg, rgba(74,144,217,0.08), rgba(74,144,217,0.02)); }
+.l4 { --layer-color: #6BB3F0; background: linear-gradient(135deg, rgba(107,179,240,0.08), rgba(107,179,240,0.02)); }
+.l5 { --layer-color: #9B7EF0; background: linear-gradient(135deg,rgba(155,126,240,0.08),rgba(155,126,240,0.02)); }
+
+.cake-note { text-align: center; margin-top: 44px; font-size: 14px; color: #666; letter-spacing: 1px; }
+
+/* ===== ABOUT / STATS ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+.stat-card {
+  padding: 40px 32px; border-radius: 12px; text-align: center;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s ease;
+}
+.stat-card:hover { border-color: rgba(74,144,217,0.3); background: rgba(255,255,255,0.05); }
+.stat-num { font-size: 42px; font-weight: 300; color: #6BB3F0; margin-bottom: 8px; }
+.stat-num .stat-ge { font-size: 0.7em; vertical-align: middle; margin-right: 2px; }
+.stat-label { font-size: 13px; color: #8888A0; letter-spacing: 1px; }
+.stat-highlight { color: #4AE0B0; } /* green highlight for zero-dispute */
+
+.about-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.badge {
+  padding: 8px 18px; border-radius: 20px; font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.1); color: #999;
+  transition: all 0.25s;
+}
+.badge:hover { border-color: #4A90D9; color: #6BB3F0; }
+
+/* ===== SERVICES ===== */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.service-card {
+  padding: 44px 36px; border-radius: 14px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.35s ease;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content:''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sc-color), transparent);
+  opacity: 0; transition: opacity 0.35s;
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); }
+.service-card:hover::before { opacity: 1; }
+.sc1 { --sc-color: #E85D75; }
+.sc2 { --sc-color: #4A90D9; }
+.sc3 { --sc-color: #4AE0B0; }
+.service-icon { font-size: 32px; margin-bottom: 20px; }
+.service-title { font-size: 19px; font-weight: 500; color: #F5F5F5; margin-bottom: 12px; }
+.service-desc { font-size: 14px; color: #8888A0; line-height: 1.7; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.service-tag { font-size: 11px; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); color: #999; }
+
+/* ===== PROCESS TIMELINE ===== */
+.process-timeline { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+.process-timeline::before {
+  content:''; position: absolute; top: 38px; left: 12.5%; right: 12.5%;
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(74,144,217,0.25), transparent);
+}
+.process-step { text-align: center; position: relative; }
+.step-num {
+  width: 76px; height: 76px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 22px; font-size: 26px; font-weight: 300;
+  border: 1.5px solid rgba(74,144,217,0.3);
+  background: #0A0A0A; color: #6BB3F0;
+  transition: all 0.3s ease;
+}
+.process-step:hover .step-num { border-color: #4A90D9; box-shadow: 0 0 30px rgba(74,144,217,0.2); }
+.step-title { font-size: 17px; font-weight: 500; color: #F5F5F5; margin-bottom: 8px; }
+.step-desc { font-size: 13px; color: #8888A0; line-height: 1.6; max-width: 200px; margin: 0 auto; }
+
+/* ===== WHY US ===== */
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+.why-item {
+  display: flex; gap: 20px; padding: 32px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s ease;
+}
+.why-item:hover { border-color: rgba(74,144,217,0.2); background: rgba(255,255,255,0.035); }
+.why-icon {
+  width: 48px; height: 48px; min-width: 48px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; background: rgba(74,144,217,0.08);
+  border: 1px solid rgba(74,144,217,0.15);
+}
+.why-title { font-size: 16px; font-weight: 500; color: #F5F5F5; margin-bottom: 6px; }
+.why-desc { font-size: 14px; color: #8888A0; line-height: 1.65; }
+
+/* ===== CONTACT ===== */
+.contact-section { background: #20202a; }
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
+.contact-info h3 { font-size: 22px; font-weight: 500; margin-bottom: 24px; color: #F5F5F5; }
+.contact-methods { display: flex; flex-direction: column; gap: 20px; }
+.contact-row { display: flex; align-items: center; gap: 14px; }
+.contact-label { font-size: 13px; color: #666; min-width: 50px; }
+.contact-value { font-size: 15px; color: #E8E8ED; }
+
+.form-tabs { display: flex; gap: 8px; margin-bottom: 28px; }
+.form-tab {
+  padding: 10px 24px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.1); background: transparent;
+  color: #999; transition: all 0.25s; font-family: inherit;
+}
+.form-tab.active { border-color: #4A90D9; color: #6BB3F0; background: rgba(74,144,217,0.08); }
+.form-tab:hover { border-color: rgba(74,144,217,0.4); color: #E8E8ED; }
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 12px; color: #666; margin-bottom: 8px; letter-spacing: 0.5px; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03); color: #E8E8ED;
+  font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.25s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: #4A90D9; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { width: 100%; padding: 14px; border-radius: 8px; border: none; background: #4A90D9; color: #fff; font-size: 14px; cursor: pointer; transition: all 0.3s; font-family: inherit; letter-spacing: 1px; }
+.form-submit:hover { background: #5AA0E9; box-shadow: 0 6px 24px rgba(74,144,217,0.25); }
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 40px 48px; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: #080808;
+}
+.footer-text { font-size: 12px; color: #555; letter-spacing: 1px; }
+.footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 16px; }
+.footer-links a { font-size: 12px; color: #666; transition: color 0.25s; }
+.footer-links a:hover { color: #6BB3F0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .section { padding: 80px 24px; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-brand { font-size: 38px; letter-spacing: 8px; }
+  .hero-slogan { font-size: 22px; }
+  .cake-layer { grid-template-columns: 50px 1fr; padding: 22px 24px; }
+  .cake-layer-roles { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .stat-card { padding: 28px 20px; }
+  .stat-num { font-size: 32px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-timeline { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .process-timeline::before { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 500px) {
+  .hero-brand { font-size: 30px; letter-spacing: 6px; }
+  .hero-subtitle { font-size: 13px; letter-spacing: 3px; }
+  .hero-btns { flex-direction: column; align-items: stretch; }
+  .btn { text-align: center; }
+  .process-timeline { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-num { font-size: 28px; }
+}
+</style>
+<script src="./index_files/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'b6b1070a73104d16801022c428b957fb'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="nav-logo-text">BLUE LOTUS</span>
+    <span class="nav-logo-sub">Talent Search</span>
+  </div>
+  <div class="nav-links">
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#layers" data-cn="五层蛋糕" data-en="5-Layer Stack">五层蛋糕</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#about" data-cn="关于我们" data-en="About">关于我们</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#services" data-cn="服务内容" data-en="Services">服务内容</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#process" data-cn="服务流程" data-en="Process">服务流程</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact" data-cn="联系我们" data-en="Contact">联系我们</a>
+    <button class="lang-toggle" onclick="toggleLang()">EN</button>
+  </div>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-brand">BLUE LOTUS</div>
+    <div class="hero-subtitle" data-cn="AI 全栈人才寻访" data-en="Full-Stack AI Talent Search">AI 全栈人才寻访</div>
+    <h1 class="hero-slogan" data-cn="连接&lt;span&gt;AI基础设施&lt;/span&gt;与&lt;span&gt;世界级人才&lt;/span&gt;" data-en="Where AI Infrastructure Meets &lt;span&gt;World-Class Talent&lt;/span&gt;">连接<span>AI基础设施</span>与<span>世界级人才</span></h1>
+    <div class="hero-btns">
+      <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact" class="btn btn-primary" data-cn="委托寻访" data-en="Engage Us">委托寻访</a>
+      <a href="javascript:void(0)" class="btn btn-outline" data-cn="加入人才库" data-en="Join Network" onclick="scrollToContactAndSwitchToTalent()">加入人才库</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAYER CAKE ===== -->
+<section id="layers" class="section layer-section">
+  <div class="reveal">
+    <p class="section-label" data-cn="核心定位" data-en="Core Positioning">核心定位</p>
+    <h2 class="section-title" data-cn="基于黄仁勋「五层蛋糕」架构" data-en="Built on Jensen Huang&#39;s 5-Layer Stack">基于黄仁勋「五层蛋糕」架构</h2>
+    <p class="section-desc" data-cn="源自GTC 2026黄仁勋主题演讲官方定义：能源→芯片→基础设施→模型→应用，覆盖从能源到AI应用的完整产业链。" data-en="From Jensen Huang&#39;s GTC 2026 keynote — the official definition: Energy → Chips → Infrastructure → Models → Applications, spanning the complete industry chain from energy to AI applications.">源自GTC 2026黄仁勋主题演讲官方定义：能源→芯片→基础设施→模型→应用，覆盖从能源到AI应用的完整产业链。</p>
+  </div>
+  <div class="cake-container reveal">
+    <div class="cake-stack">
+      <!-- L5 应用 Applications (顶层) -->
+      <div class="cake-layer l5">
+        <div class="cake-layer-num">L5</div>
+        <div><div class="cake-layer-title" data-cn="应用层 Applications" data-en="Applications">应用层 Applications</div><div class="cake-layer-field" data-cn="自动驾驶 · 人形机器人 · 药物研发 · 法律助手" data-en="Autonomous Vehicles · Humanoid Robots · Drug Discovery · Legal Assist">自动驾驶 · 人形机器人 · 药物研发 · 法律助手</div></div>
+        <div class="cake-layer-roles" data-cn="AI产品负责人 / 垂直行业解决方案架构师 / 具身智能PM / 自动驾驶产品" data-en="AI PMs / Vertical Solution Arch / Embodied AI PM / AD Product">AI产品负责人 / 垂直行业解决方案架构师 / 具身智能PM / 自动驾驶产品</div>
+      </div>
+      <!-- L4 模型 Models -->
+      <div class="cake-layer l4">
+        <div class="cake-layer-num">L4</div>
+        <div><div class="cake-layer-title" data-cn="模型层 Models" data-en="Models">模型层 Models</div><div class="cake-layer-field" data-cn="语言模型 · 蛋白质AI · 化学AI · 物理模拟 · 机器人技术" data-en="LLMs · Protein AI · Chemistry AI · Physics Sim · Robotics Tech">语言模型 · 蛋白质AI · 化学AI · 物理模拟 · 机器人技术</div></div>
+        <div class="cake-layer-roles" data-cn="算法科学家 / 大模型训练工程师 / 多模态研究员 / AI Agent架构师" data-en="ML Scientists / LLM Training Engineers / Multimodal Researchers / AI Agent Architects">算法科学家 / 大模型训练工程师 / 多模态研究员 / AI Agent架构师</div>
+      </div>
+      <!-- L3 基础设施 Infrastructure -->
+      <div class="cake-layer l3">
+        <div class="cake-layer-num">L3</div>
+        <div><div class="cake-layer-title" data-cn="基础设施 Infrastructure" data-en="Infrastructure">基础设施 Infrastructure</div><div class="cake-layer-field" data-cn="数据中心 · 液冷系统 · 网络通信 · 土地供电" data-en="Data Centers · Liquid Cooling · Networking · Power &amp; Land">数据中心 · 液冷系统 · 网络通信 · 土地供电</div></div>
+        <div class="cake-layer-roles" data-cn="数据中心架构 / 液冷热设计工程师 / NVL72系统集成 / 电源管理专家" data-en="DC Architect / Thermal Engineers / NVL72 System Integration / Power Management">数据中心架构 / 液冷热设计工程师 / NVL72系统集成 / 电源管理专家</div>
+      </div>
+      <!-- L2 芯片 Chips -->
+      <div class="cake-layer l2">
+        <div class="cake-layer-num">L2</div>
+        <div><div class="cake-layer-title" data-cn="芯片层 Chips" data-en="Chips">芯片层 Chips</div><div class="cake-layer-field" data-cn="GPU · ASIC · 高带宽内存 · 并行处理 · 快速互连" data-en="GPU · ASIC · HBM · Parallel Processing · High-Speed Interconnect">GPU · ASIC · 高带宽内存 · 并行处理 · 快速互连</div></div>
+        <div class="cake-layer-roles" data-cn="芯片架构师 / 验证工程师 / 后端P&amp;R / 内存子系统设计 / SoC架构" data-en="Chip Architects / Verification Engineers / Backend P&amp;R / Memory Subsystem / SoC Arch">芯片架构师 / 验证工程师 / 后端P&amp;R / 内存子系统设计 / SoC架构</div>
+      </div>
+      <!-- L1 能源 Energy (最底层) -->
+      <div class="cake-layer l1">
+        <div class="cake-layer-num">L1</div>
+        <div><div class="cake-layer-title" data-cn="能源层 Energy" data-en="Energy">能源层 Energy</div><div class="cake-layer-field" data-cn="实时电力 · 电子流动 · 热量管理 · 能量转化计算" data-en="Real-Time Power · Electron Flow · Thermal Mgmt · Energy→Compute">实时电力 · 电子流动 · 热量管理 · 能量转化计算</div></div>
+        <div class="cake-layer-roles" data-cn="电源架构师 / 能源管理系统 / 绿电采购 / PUE优化 / 液冷供电链路" data-en="Power Arch / EMS / Green Energy Procurement / PUE Optimization / Cooling Power Chain">电源架构师 / 能源管理系统 / 绿电采购 / PUE优化 / 液冷供电链路</div>
+      </div>
+    </div>
+    <p class="cake-note" data-cn="← Hover 每一层查看具体寻访岗位 →" data-en="← Hover each layer to see target roles →">← Hover 每一层查看具体寻访岗位 →</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="section">
+  <div class="reveal">
+    <p class="section-label" data-cn="团队背景" data-en="Team Background">团队背景</p>
+    <h2 class="section-title" data-cn="不只是猎头，更懂组织" data-en="Not Just Headhunters, We Understand Organizations">不只是猎头，更懂组织</h2>
+  </div>
+
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <div class="stat-num">13<span class="stat-ge">年</span></div>
+      <div class="stat-label" data-cn="高招+OD经验" data-en="Executive Search + OD">高招+OD经验</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">300<span class="stat-ge">+</span></div>
+      <div class="stat-label" data-cn="成功合作案例" data-en="Successful Placements">成功合作案例</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">10<span class="stat-ge">N</span></div>
+      <div class="stat-label" data-cn="组织规模增长" data-en="Organizational Scale Growth">组织规模增长</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num"><span class="stat-ge">≥</span>1.5×</div>
+      <div class="stat-label" data-cn="薪酬增长" data-en="Compensation Growth">薪酬增长</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="section">
+  <div class="reveal">
+    <p class="section-label" data-cn="服务内容" data-en="Our Services">服务内容</p>
+    <h2 class="section-title" data-cn="三大核心业务" data-en="Three Core Practices">三大核心业务</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card sc1">
+      <div class="service-icon">◈</div>
+      <div class="service-title" data-cn="高管/合伙人寻访" data-en="Executive Search">高管/合伙人寻访</div>
+      <div class="service-service-desc" data-cn="C级与VP级岗位定向寻访，聚焦AI基础设施领域的顶尖管理人才。" data-en="Targeted search for C-level and VP roles, focusing on top management talent in AI infrastructure.">C级与VP级岗位定向寻访，聚焦AI基础设施领域的顶尖管理人才。</div>
+      <div class="service-tags">
+        <span class="service-tag">CXO</span>
+        <span class="service-tag">VP Engineering</span>
+        <span class="service-tag">GM</span>
+      </div>
+    </div>
+    <div class="service-card sc2">
+      <div class="service-icon">⬡</div>
+      <div class="service-title" data-cn="核心技术人才寻访" data-en="Technical Talent Search">核心技术人才寻访</div>
+      <div class="service-service-desc" data-cn="覆盖从能源、芯片、基础设施到模型和应用的全链路PI级AI科研人才与资深工程师。" data-en="Covering the full-stack PI-level AI research talent and senior engineers from energy, chips, infrastructure to models and applications.">覆盖从能源、芯片、基础设施到模型和应用的全链路PI级AI科研人才与资深工程师。</div>
+      <div class="service-tags">
+        <span class="service-tag">能源与电力</span>
+        <span class="service-tag">芯片设计</span>
+        <span class="service-tag">AIDC</span>
+      </div>
+    </div>
+    <div class="service-card sc3">
+      <div class="service-icon">◎</div>
+      <div class="service-title" data-cn="组织发展咨询" data-en="OD Consulting">组织发展咨询</div>
+      <div class="service-service-desc" data-cn="提供组织诊断、人才盘点、胜任力模型等OD增值服务，全方位赋能组织成长。" data-en="OD value-added services including org diagnostics, talent reviews, and competency modeling — empowering holistic organizational growth.">提供组织诊断、人才盘点、胜任力模型等OD增值服务，全方位赋能组织成长。</div>
+      <div class="service-tags">
+        <span class="service-tag">组织诊断</span>
+        <span class="service-tag">人才盘点</span>
+        <span class="service-tag">胜任力模型</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process" class="section" style="background:#20202a;">
+  <div class="reveal">
+    <p class="section-label" data-cn="服务流程" data-en="How We Work">服务流程</p>
+    <h2 class="section-title" data-cn="四步精准交付" data-en="Four Steps to Precision Delivery">四步精准交付</h2>
+  </div>
+  <div class="process-timeline reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title" data-cn="需求诊断" data-en="Diagnose">需求诊断</div>
+      <div class="step-desc" data-cn="深度对齐岗位画像、团队能力与文化匹配要求" data-en="Deep alignment on role profile, team capability &amp; culture fit requirements">深度对齐岗位画像、团队能力与文化匹配要求</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title" data-cn="绘制地图" data-en="Map">绘制地图</div>
+      <div class="step-desc" data-cn="基于五层蛋糕框架锁定目标公司与关键候选人" data-en="Target companies &amp; key candidates mapped against the 5-Layer framework">基于五层蛋糕框架锁定目标公司与关键候选人</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title" data-cn="精准匹配" data-en="Match">精准匹配</div>
+      <div class="step-desc" data-cn="多维度评估候选人的技术深度、文化契合与发展潜力" data-en="Multi-dimensional assessment on technical depth, culture fit &amp; potential">多维度评估候选人的技术深度、文化契合与发展潜力</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title" data-cn="到岗护航" data-en="Support">到岗护航</div>
+      <div class="step-desc" data-cn="Offer谈判到入职跟进，确保人才平稳过渡与长期留存" data-en="Offer negotiation through onboarding — ensuring smooth transition &amp; retention">Offer谈判到入职跟进，确保人才平稳过渡与长期留存</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why" class="section">
+  <div class="reveal">
+    <p class="section-label" data-cn="差异化优势" data-en="Why Blue Lotus">差异化优势</p>
+    <h2 class="section-title" data-cn="为什么选择 Blue Lotus" data-en="Why Blue Lotus">为什么选择 Blue Lotus</h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-icon">⚡</div>
+      <div>
+        <div class="why-title" data-cn="CPO模式" data-en="CPO Model">CPO模式</div>
+        <div class="why-desc" data-cn="高维链接人和组织，减少信息壁垒。长效塑造人才服务口碑，尊重信息保护需求，搭建组织与人才的共赢桥梁。" data-en="High-dimensional bridge connecting talent and organizations, reducing information barriers, building long-term reputation with respect for privacy, and win-win partnership.">高维链接人和组织，减少信息壁垒。长效塑造人才服务口碑，尊重信息保护需求，搭建组织与人才的共赢桥梁。</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">◆</div>
+      <div>
+        <div class="why-title" data-cn="OD视角" data-en="OD Perspective">OD视角</div>
+        <div class="why-desc" data-cn="坚持长期主义，立足组织发展，人才动态适配团队，不止于单次交付。" data-en="Committed to long-termism, rooted in organizational development, dynamic talent-team fit beyond single placements.">坚持长期主义，立足组织发展，人才动态适配团队，不止于单次交付。</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">◈</div>
+      <div>
+        <div class="why-title" data-cn="AI垂直深耕" data-en="Deep AI Vertical">AI垂直深耕</div>
+        <div class="why-desc" data-cn="五层人才图谱分层深耕 AI，全链路沉淀精准的人脉渠道与人才资源。" data-en="Layered talent mapping across the 5-Layer AI stack, with deep connections and resources across the full chain.">五层人才图谱分层深耕 AI，全链路沉淀精准的人脉渠道与人才资源。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section contact-section">
+  <div class="reveal">
+    <p class="section-label" data-cn="联系我们" data-en="Get In Touch">联系我们</p>
+    <h2 class="section-title" data-cn="开始合作" data-en="Start a Conversation">开始合作</h2>
+  </div>
+  <div class="contact-wrapper reveal">
+    <div class="contact-info">
+      <h3 data-cn="联系方式" data-en="Contact Information">联系方式</h3>
+      <div class="contact-methods">
+        <div class="contact-row">
+          <span class="contact-label" data-cn="邮箱" data-en="Email">邮箱</span>
+          <span class="contact-value">hello@bluelotus.ai</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label" data-cn="微信" data-en="WeChat">微信</span>
+          <span class="contact-value">BlueLotus_Talent</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label" data-cn="总部" data-en="HQ">总部</span>
+          <span class="contact-value" data-cn="深圳，中国" data-en="Shenzhen, China">深圳，中国</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-area">
+      <div class="form-tabs">
+        <button class="form-tab active" data-cn="企业委托" data-en="Client Inquiry" onclick="switchTab(this)">企业委托</button>
+        <button id="talent-tab-btn" class="form-tab" data-cn="人才委托" data-en="Talent Submit" onclick="switchTab(this)">人才委托</button>
+      </div>
+      <form id="contact-form" onsubmit="event.preventDefault(); alert(&#39;表单已提交，我们会尽快联系您！&#39;);">
+        <div class="form-group">
+          <label data-cn="姓名" data-en="Name">姓名</label>
+          <input type="text" placeholder="">
+        </div>
+        <div class="form-group">
+          <label data-cn="公司" data-en="Company">公司</label>
+          <input type="text" placeholder="">
+        </div>
+        <div class="form-group">
+          <label data-cn="邮箱地址" data-en="Email Address">邮箱地址</label>
+          <input type="email" placeholder="">
+        </div>
+        <div class="form-group">
+          <label data-cn="简述您的需求" data-en="Tell us your needs">简述您的需求</label>
+          <textarea placeholder=""></textarea>
+        </div>
+        <button type="submit" class="form-submit" data-cn="提交" data-en="Submit">提交</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#layers">五层蛋糕</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#about">关于</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#services">服务</a>
+    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact">联系</a>
+  </div>
+  <p class="footer-text">© 2026 Blue Lotus. All rights reserved.</p>
+</footer>
+
+<script>
+// ===== LANGUAGE TOGGLE =====
+let currentLang = 'cn';
+function toggleLang() {
+  currentLang = currentLang === 'cn' ? 'en' : 'cn';
+  document.querySelector('.lang-toggle').textContent = currentLang === 'cn' ? 'EN' : '中文';
+  document.querySelectorAll('[data-cn][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(currentLang === 'cn' ? 'data-cn' : 'data-en');
+  });
+  document.documentElement.lang = currentLang === 'cn' ? 'zh-CN' : 'en';
+}
+
+// ===== TAB SWITCH =====
+function switchTab(btn) {
+  btn.parentElement.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  // 人才委托时，"公司"字段改成"岗位"
+  const isTalent = btn.getAttribute('data-cn') === '人才委托';
+  const companyLabel = document.querySelector('#contact-form .form-group:nth-child(2) label');
+  if (companyLabel) {
+    if (isTalent) {
+      companyLabel.textContent = currentLang === 'en' ? 'Position' : '岗位';
+    } else {
+      companyLabel.textContent = currentLang === 'en' ? 'Company' : '公司';
+    }
+  }
+}
+
+// ===== SCROLL TO CONTACT AND SWITCH TO TALENT TAB =====
+function scrollToContact() {
+  document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+}
+
+function scrollToContactAndSwitchToTalent() {
+  const contact = document.getElementById('contact');
+  if (!contact) return;
+  const tabSwitcher = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        obs.disconnect();
+        const talentTab = document.getElementById('talent-tab-btn');
+        if (talentTab) switchTab(talentTab);
+      }
+    });
+  }, { threshold: 0.3 });
+  tabSwitcher.observe(contact);
+  contact.scrollIntoView({behavior: 'smooth'});
+}
+
+// ===== MOBILE MENU (placeholder) =====
+function toggleMobileMenu() { /* expandable */ }
+
+// ===== SCROLL REVEAL =====
+const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -40px 0px' };
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== NAV SCROLL EFFECT =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  nav.style.background = window.scrollY > 60 
+    ? 'rgba(26,26,31,0.97)' 
+    : 'rgba(10,10,10,0.85)';
+});
+</script>
+
+
+
+</body></html>
