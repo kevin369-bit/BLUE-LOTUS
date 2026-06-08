@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0060)https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/ -->
+<!-- saved from url=(0060)https://e1955021b5ff448182a9ebc5c64041b8.app.codebuddy.work/ -->
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,7 +54,7 @@ ul { list-style: none; }
 
 /* ===== SECTIONS COMMON ===== */
 .section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
-.section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #4A90D9; margin-bottom: 16px; }
+.section-label { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #4A90D9; margin-bottom: 16px; }
 .section-title { font-size: clamp(32px, 4vw, 48px); font-weight: 500; line-height: 1.15; margin-bottom: 24px; color: #F5F5F5; }
 .section-desc { font-size: 17px; color: #8888A0; max-width: 600px; line-height: 1.7; }
 
@@ -78,11 +78,12 @@ ul { list-style: none; }
   0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
   100% { transform: scale(1.15) translate(-3%, 2%); opacity: 1; }
 }
+.hero { position: relative; }
+#hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
 .hero-content { position: relative; z-index: 1; }
 .hero-brand { font-size: 56px; font-weight: 300; letter-spacing: 12px; color: #6BB3F0; margin-bottom: 12px; }
 .hero-subtitle { font-size: 18px; color: #8888A0; letter-spacing: 6px; margin-bottom: 36px; }
 .hero-slogan { font-size: clamp(22px, 3vw, 34px); font-weight: 400; color: #F5F5F5; line-height: 1.4; max-width: 700px; margin-bottom: 52px; }
-.hero-slogan span { color: #6BB3F0; }
 .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
 .btn {
   padding: 14px 36px; border-radius: 6px; font-size: 14px; font-family: inherit;
@@ -186,18 +187,18 @@ ul { list-style: none; }
 .step-desc { font-size: 13px; color: #8888A0; line-height: 1.6; max-width: 200px; margin: 0 auto; }
 
 /* ===== WHY US ===== */
-.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
 .why-item {
-  display: flex; gap: 20px; padding: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 24px;
   border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
   background: rgba(255,255,255,0.02);
-  transition: all 0.3s ease;
+  transition: all 0.3s ease; text-align: center;
 }
 .why-item:hover { border-color: rgba(74,144,217,0.2); background: rgba(255,255,255,0.035); }
 .why-icon {
-  width: 48px; height: 48px; min-width: 48px; border-radius: 10px;
+  width: 52px; height: 52px; min-width: 52px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 20px; background: rgba(74,144,217,0.08);
+  font-size: 22px; background: rgba(74,144,217,0.08);
   border: 1px solid rgba(74,144,217,0.15);
 }
 .why-title { font-size: 16px; font-weight: 500; color: #F5F5F5; margin-bottom: 6px; }
@@ -205,7 +206,7 @@ ul { list-style: none; }
 
 /* ===== CONTACT ===== */
 .contact-section { background: #20202a; }
-.contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
+.contact-wrapper { display: grid; grid-template-columns: 1fr; max-width: 600px; margin-left: auto; margin-right: auto; margin-top: 56px; }
 .contact-info h3 { font-size: 22px; font-weight: 500; margin-bottom: 24px; color: #F5F5F5; }
 .contact-methods { display: flex; flex-direction: column; gap: 20px; }
 .contact-row { display: flex; align-items: center; gap: 14px; }
@@ -279,7 +280,7 @@ ul { list-style: none; }
   .stat-num { font-size: 28px; }
 }
 </style>
-<script src="./index_files/beacon_web.min.js"></script>
+<script src="./Blue Lotus _ AI全栈人才寻访_files/beacon_web.min.js"></script>
 <script>
 (function(){
   try{
@@ -300,21 +301,42 @@ ul { list-style: none; }
     });
   }catch(e){}
 })();
+</script><script src="./Blue Lotus _ AI全栈人才寻访_files/beacon_web(1).min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'739d2d042af744f38130f1e94dcd902e'
+    });
+  }catch(e){}
+})();
 </script></head>
 <body>
 
 <!-- ===== NAVBAR ===== -->
-<nav class="nav">
+<nav class="nav" style="background: rgba(26, 26, 31, 0.97);">
   <div class="nav-logo">
     <span class="nav-logo-text">BLUE LOTUS</span>
     <span class="nav-logo-sub">Talent Search</span>
   </div>
   <div class="nav-links">
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#layers" data-cn="五层蛋糕" data-en="5-Layer Stack">五层蛋糕</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#about" data-cn="关于我们" data-en="About">关于我们</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#services" data-cn="服务内容" data-en="Services">服务内容</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#process" data-cn="服务流程" data-en="Process">服务流程</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact" data-cn="联系我们" data-en="Contact">联系我们</a>
+    <a href="#layers" data-cn="五层蛋糕" data-en="5-Layer Stack">五层蛋糕</a>
+    <a href="#about" data-cn="关于我们" data-en="About">关于我们</a>
+    <a href="#services" data-cn="服务内容" data-en="Services">服务内容</a>
+    <a href="#process" data-cn="服务流程" data-en="Process">服务流程</a>
+    <a href="#contact" data-cn="联系我们" data-en="Contact">联系我们</a>
     <button class="lang-toggle" onclick="toggleLang()">EN</button>
   </div>
   <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
@@ -322,12 +344,13 @@ ul { list-style: none; }
 
 <!-- ===== HERO ===== -->
 <section class="hero">
+  <canvas id="hero-canvas"></canvas>
   <div class="hero-content">
     <div class="hero-brand">BLUE LOTUS</div>
     <div class="hero-subtitle" data-cn="AI 全栈人才寻访" data-en="Full-Stack AI Talent Search">AI 全栈人才寻访</div>
-    <h1 class="hero-slogan" data-cn="连接&lt;span&gt;AI基础设施&lt;/span&gt;与&lt;span&gt;世界级人才&lt;/span&gt;" data-en="Where AI Infrastructure Meets &lt;span&gt;World-Class Talent&lt;/span&gt;">连接<span>AI基础设施</span>与<span>世界级人才</span></h1>
+    <h1 class="hero-slogan" data-cn="连接AI基础设施与世界级人才" data-en="Where AI Infrastructure Meets World-Class Talent">连接AI基础设施与世界级人才</h1>
     <div class="hero-btns">
-      <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact" class="btn btn-primary" data-cn="委托寻访" data-en="Engage Us">委托寻访</a>
+      <a href="#contact" class="btn btn-primary" data-cn="委托寻访" data-en="Engage Us">委托寻访</a>
       <a href="javascript:void(0)" class="btn btn-outline" data-cn="加入人才库" data-en="Join Network" onclick="scrollToContactAndSwitchToTalent()">加入人才库</a>
     </div>
   </div>
@@ -335,56 +358,55 @@ ul { list-style: none; }
 
 <!-- ===== LAYER CAKE ===== -->
 <section id="layers" class="section layer-section">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="核心定位" data-en="Core Positioning">核心定位</p>
     <h2 class="section-title" data-cn="基于黄仁勋「五层蛋糕」架构" data-en="Built on Jensen Huang&#39;s 5-Layer Stack">基于黄仁勋「五层蛋糕」架构</h2>
     <p class="section-desc" data-cn="源自GTC 2026黄仁勋主题演讲官方定义：能源→芯片→基础设施→模型→应用，覆盖从能源到AI应用的完整产业链。" data-en="From Jensen Huang&#39;s GTC 2026 keynote — the official definition: Energy → Chips → Infrastructure → Models → Applications, spanning the complete industry chain from energy to AI applications.">源自GTC 2026黄仁勋主题演讲官方定义：能源→芯片→基础设施→模型→应用，覆盖从能源到AI应用的完整产业链。</p>
   </div>
-  <div class="cake-container reveal">
+  <div class="cake-container reveal visible">
     <div class="cake-stack">
       <!-- L5 应用 Applications (顶层) -->
       <div class="cake-layer l5">
         <div class="cake-layer-num">L5</div>
         <div><div class="cake-layer-title" data-cn="应用层 Applications" data-en="Applications">应用层 Applications</div><div class="cake-layer-field" data-cn="自动驾驶 · 人形机器人 · 药物研发 · 法律助手" data-en="Autonomous Vehicles · Humanoid Robots · Drug Discovery · Legal Assist">自动驾驶 · 人形机器人 · 药物研发 · 法律助手</div></div>
-        <div class="cake-layer-roles" data-cn="AI产品负责人 / 垂直行业解决方案架构师 / 具身智能PM / 自动驾驶产品" data-en="AI PMs / Vertical Solution Arch / Embodied AI PM / AD Product">AI产品负责人 / 垂直行业解决方案架构师 / 具身智能PM / 自动驾驶产品</div>
+        <div class="cake-layer-roles" data-cn="AI产品经理 / 解决方案架构师 / 具身智能算法工程师 / 自动驾驶系统工程师 / AI应用开发工程师" data-en="AI Product Manager / Solution Architect / Embodied AI Algorithm Engineer / Autonomous Driving System Engineer / AI Application Developer">AI产品经理 / 解决方案架构师 / 具身智能算法工程师 / 自动驾驶系统工程师 / AI应用开发工程师</div>
       </div>
       <!-- L4 模型 Models -->
       <div class="cake-layer l4">
         <div class="cake-layer-num">L4</div>
         <div><div class="cake-layer-title" data-cn="模型层 Models" data-en="Models">模型层 Models</div><div class="cake-layer-field" data-cn="语言模型 · 蛋白质AI · 化学AI · 物理模拟 · 机器人技术" data-en="LLMs · Protein AI · Chemistry AI · Physics Sim · Robotics Tech">语言模型 · 蛋白质AI · 化学AI · 物理模拟 · 机器人技术</div></div>
-        <div class="cake-layer-roles" data-cn="算法科学家 / 大模型训练工程师 / 多模态研究员 / AI Agent架构师" data-en="ML Scientists / LLM Training Engineers / Multimodal Researchers / AI Agent Architects">算法科学家 / 大模型训练工程师 / 多模态研究员 / AI Agent架构师</div>
+        <div class="cake-layer-roles" data-cn="AI算法工程师 / 大模型训练工程师 / 多模态算法工程师 / AI Agent开发工程师 / 深度学习研究员" data-en="AI Algorithm Engineer / LLM Training Engineer / Multimodal Algorithm Engineer / AI Agent Developer / Deep Learning Researcher">AI算法工程师 / 大模型训练工程师 / 多模态算法工程师 / AI Agent开发工程师 / 深度学习研究员</div>
       </div>
       <!-- L3 基础设施 Infrastructure -->
       <div class="cake-layer l3">
         <div class="cake-layer-num">L3</div>
         <div><div class="cake-layer-title" data-cn="基础设施 Infrastructure" data-en="Infrastructure">基础设施 Infrastructure</div><div class="cake-layer-field" data-cn="数据中心 · 液冷系统 · 网络通信 · 土地供电" data-en="Data Centers · Liquid Cooling · Networking · Power &amp; Land">数据中心 · 液冷系统 · 网络通信 · 土地供电</div></div>
-        <div class="cake-layer-roles" data-cn="数据中心架构 / 液冷热设计工程师 / NVL72系统集成 / 电源管理专家" data-en="DC Architect / Thermal Engineers / NVL72 System Integration / Power Management">数据中心架构 / 液冷热设计工程师 / NVL72系统集成 / 电源管理专家</div>
+        <div class="cake-layer-roles" data-cn="数据中心架构师 / 液冷散热工程师 / AI服务器系统集成工程师 / 电源管理工程师 / 网络架构师" data-en="Data Center Architect / Liquid Cooling Engineer / AI Server System Integration Engineer / Power Management Engineer / Network Architect">数据中心架构师 / 液冷散热工程师 / AI服务器系统集成工程师 / 电源管理工程师 / 网络架构师</div>
       </div>
       <!-- L2 芯片 Chips -->
       <div class="cake-layer l2">
         <div class="cake-layer-num">L2</div>
         <div><div class="cake-layer-title" data-cn="芯片层 Chips" data-en="Chips">芯片层 Chips</div><div class="cake-layer-field" data-cn="GPU · ASIC · 高带宽内存 · 并行处理 · 快速互连" data-en="GPU · ASIC · HBM · Parallel Processing · High-Speed Interconnect">GPU · ASIC · 高带宽内存 · 并行处理 · 快速互连</div></div>
-        <div class="cake-layer-roles" data-cn="芯片架构师 / 验证工程师 / 后端P&amp;R / 内存子系统设计 / SoC架构" data-en="Chip Architects / Verification Engineers / Backend P&amp;R / Memory Subsystem / SoC Arch">芯片架构师 / 验证工程师 / 后端P&amp;R / 内存子系统设计 / SoC架构</div>
+        <div class="cake-layer-roles" data-cn="芯片架构师 / 芯片验证工程师 / 后端设计工程师(P&amp;R) / 内存系统设计工程师 / SoC架构师 / DFT工程师" data-en="Chip Architect / Chip Verification Engineer / Backend Design Engineer(P&amp;R) / Memory System Design Engineer / SoC Architect / DFT Engineer">芯片架构师 / 芯片验证工程师 / 后端设计工程师(P&amp;R) / 内存系统设计工程师 / SoC架构师 / DFT工程师</div>
       </div>
       <!-- L1 能源 Energy (最底层) -->
       <div class="cake-layer l1">
         <div class="cake-layer-num">L1</div>
         <div><div class="cake-layer-title" data-cn="能源层 Energy" data-en="Energy">能源层 Energy</div><div class="cake-layer-field" data-cn="实时电力 · 电子流动 · 热量管理 · 能量转化计算" data-en="Real-Time Power · Electron Flow · Thermal Mgmt · Energy→Compute">实时电力 · 电子流动 · 热量管理 · 能量转化计算</div></div>
-        <div class="cake-layer-roles" data-cn="电源架构师 / 能源管理系统 / 绿电采购 / PUE优化 / 液冷供电链路" data-en="Power Arch / EMS / Green Energy Procurement / PUE Optimization / Cooling Power Chain">电源架构师 / 能源管理系统 / 绿电采购 / PUE优化 / 液冷供电链路</div>
+        <div class="cake-layer-roles" data-cn="电源系统架构师 / EMS能源管理系统工程师 / 绿电采购经理 / 数据中心PUE优化工程师 / 供配电工程师" data-en="Power System Architect / EMS Energy Management Engineer / Green Power Procurement Manager / Data Center PUE Optimization Engineer / Power Distribution Engineer">电源系统架构师 / EMS能源管理系统工程师 / 绿电采购经理 / 数据中心PUE优化工程师 / 供配电工程师</div>
       </div>
     </div>
-    <p class="cake-note" data-cn="← Hover 每一层查看具体寻访岗位 →" data-en="← Hover each layer to see target roles →">← Hover 每一层查看具体寻访岗位 →</p>
   </div>
 </section>
 
 <!-- ===== ABOUT ===== -->
 <section id="about" class="section">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="团队背景" data-en="Team Background">团队背景</p>
     <h2 class="section-title" data-cn="不只是猎头，更懂组织" data-en="Not Just Headhunters, We Understand Organizations">不只是猎头，更懂组织</h2>
   </div>
 
-  <div class="stats-grid reveal">
+  <div class="stats-grid reveal visible">
     <div class="stat-card">
       <div class="stat-num">13<span class="stat-ge">年</span></div>
       <div class="stat-label" data-cn="高招+OD经验" data-en="Executive Search + OD">高招+OD经验</div>
@@ -407,11 +429,11 @@ ul { list-style: none; }
 
 <!-- ===== SERVICES ===== -->
 <section id="services" class="section">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="服务内容" data-en="Our Services">服务内容</p>
     <h2 class="section-title" data-cn="三大核心业务" data-en="Three Core Practices">三大核心业务</h2>
   </div>
-  <div class="services-grid reveal">
+  <div class="services-grid reveal visible">
     <div class="service-card sc1">
       <div class="service-icon">◈</div>
       <div class="service-title" data-cn="高管/合伙人寻访" data-en="Executive Search">高管/合伙人寻访</div>
@@ -447,11 +469,11 @@ ul { list-style: none; }
 
 <!-- ===== PROCESS ===== -->
 <section id="process" class="section" style="background:#20202a;">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="服务流程" data-en="How We Work">服务流程</p>
     <h2 class="section-title" data-cn="四步精准交付" data-en="Four Steps to Precision Delivery">四步精准交付</h2>
   </div>
-  <div class="process-timeline reveal">
+  <div class="process-timeline reveal visible">
     <div class="process-step">
       <div class="step-num">01</div>
       <div class="step-title" data-cn="需求诊断" data-en="Diagnose">需求诊断</div>
@@ -477,11 +499,11 @@ ul { list-style: none; }
 
 <!-- ===== WHY US ===== -->
 <section id="why" class="section">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="差异化优势" data-en="Why Blue Lotus">差异化优势</p>
     <h2 class="section-title" data-cn="为什么选择 Blue Lotus" data-en="Why Blue Lotus">为什么选择 Blue Lotus</h2>
   </div>
-  <div class="why-grid reveal">
+  <div class="why-grid reveal visible">
     <div class="why-item">
       <div class="why-icon">⚡</div>
       <div>
@@ -508,49 +530,32 @@ ul { list-style: none; }
 
 <!-- ===== CONTACT ===== -->
 <section id="contact" class="section contact-section">
-  <div class="reveal">
+  <div class="reveal visible">
     <p class="section-label" data-cn="联系我们" data-en="Get In Touch">联系我们</p>
     <h2 class="section-title" data-cn="开始合作" data-en="Start a Conversation">开始合作</h2>
   </div>
-  <div class="contact-wrapper reveal">
-    <div class="contact-info">
-      <h3 data-cn="联系方式" data-en="Contact Information">联系方式</h3>
-      <div class="contact-methods">
-        <div class="contact-row">
-          <span class="contact-label" data-cn="邮箱" data-en="Email">邮箱</span>
-          <span class="contact-value">hello@bluelotus.ai</span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label" data-cn="微信" data-en="WeChat">微信</span>
-          <span class="contact-value">BlueLotus_Talent</span>
-        </div>
-        <div class="contact-row">
-          <span class="contact-label" data-cn="总部" data-en="HQ">总部</span>
-          <span class="contact-value" data-cn="深圳，中国" data-en="Shenzhen, China">深圳，中国</span>
-        </div>
-      </div>
-    </div>
+  <div class="contact-wrapper reveal visible">
     <div class="form-area">
       <div class="form-tabs">
         <button class="form-tab active" data-cn="企业委托" data-en="Client Inquiry" onclick="switchTab(this)">企业委托</button>
         <button id="talent-tab-btn" class="form-tab" data-cn="人才委托" data-en="Talent Submit" onclick="switchTab(this)">人才委托</button>
       </div>
-      <form id="contact-form" onsubmit="event.preventDefault(); alert(&#39;表单已提交，我们会尽快联系您！&#39;);">
+      <form id="contact-form">
         <div class="form-group">
           <label data-cn="姓名" data-en="Name">姓名</label>
-          <input type="text" placeholder="">
+          <input type="text" id="form-name" placeholder="">
         </div>
         <div class="form-group">
           <label data-cn="公司" data-en="Company">公司</label>
-          <input type="text" placeholder="">
+          <input type="text" id="form-company" placeholder="">
         </div>
         <div class="form-group">
           <label data-cn="邮箱地址" data-en="Email Address">邮箱地址</label>
-          <input type="email" placeholder="">
+          <input type="email" id="form-email" placeholder="">
         </div>
         <div class="form-group">
           <label data-cn="简述您的需求" data-en="Tell us your needs">简述您的需求</label>
-          <textarea placeholder=""></textarea>
+          <textarea id="form-message" placeholder=""></textarea>
         </div>
         <button type="submit" class="form-submit" data-cn="提交" data-en="Submit">提交</button>
       </form>
@@ -561,10 +566,10 @@ ul { list-style: none; }
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="footer-links">
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#layers">五层蛋糕</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#about">关于</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#services">服务</a>
-    <a href="https://4a73bb352aeb4ab2b8f19032bb01b426.app.codebuddy.work/#contact">联系</a>
+    <a href="#layers">五层蛋糕</a>
+    <a href="#about">关于</a>
+    <a href="#services">服务</a>
+    <a href="#contact">联系</a>
   </div>
   <p class="footer-text">© 2026 Blue Lotus. All rights reserved.</p>
 </footer>
@@ -631,6 +636,126 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== FORM SUBMIT TO GOOGLE SHEETS =====
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const isTalent = document.getElementById('talent-tab-btn').classList.contains('active');
+  const params = new URLSearchParams({
+    type: isTalent ? '人才委托' : '企业委托',
+    name: document.getElementById('form-name').value,
+    company: document.getElementById('form-company').value,
+    email: document.getElementById('form-email').value,
+    message: document.getElementById('form-message').value
+  });
+
+  fetch('https://script.google.com/macros/s/AKfycbxnvkbVhE5k4CHV_uZCc-oxsCX-gwkRIOZap3PoWu3G7BcRCZs1y7ms6dx47XtIjAlG_g/exec?' + params.toString())
+    .then(response => response.text())
+    .then(result => {
+      if (result.trim() === 'success') {
+        alert(currentLang === 'cn' ? '提交成功！我们会尽快联系您。' : 'Submitted successfully! We will contact you soon.');
+        document.getElementById('contact-form').reset();
+      } else {
+        throw new Error('Unexpected response');
+      }
+    })
+    .catch(err => {
+      alert(currentLang === 'cn' ? '提交失败，请稍后重试或直接发邮件至 hello@bluelotus-ai.com' : 'Submission failed. Please email hello@bluelotus-ai.com');
+      console.error(err);
+    });
+});
+
+// ===== STARFIELD CANVAS =====
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+
+  function resize() {
+    canvas.width = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COUNT = 60;
+  const LINK_DIST = 160;
+  const stars = [];
+
+  for (let i = 0; i < COUNT; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      baseR: 1.2 + Math.random() * 2.2,
+      phase: Math.random() * Math.PI * 2,
+      alphaPhase: Math.random() * Math.PI * 2
+    });
+  }
+
+  let t = 0;
+  function draw() {
+    t += 0.015;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Update positions
+    stars.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      if (s.x < 0 || s.x > canvas.width) s.vx *= -1;
+      if (s.y < 0 || s.y > canvas.height) s.vy *= -1;
+      s.x = Math.max(0, Math.min(canvas.width, s.x));
+      s.y = Math.max(0, Math.min(canvas.height, s.y));
+    });
+
+    // Draw links
+    for (let i = 0; i < COUNT; i++) {
+      for (let j = i + 1; j < COUNT; j++) {
+        const dx = stars[i].x - stars[j].x;
+        const dy = stars[i].y - stars[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DIST) {
+          const alpha = (1 - dist / LINK_DIST) * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(stars[i].x, stars[i].y);
+          ctx.lineTo(stars[j].x, stars[j].y);
+          ctx.strokeStyle = 'rgba(107,179,240,' + alpha + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw stars
+    stars.forEach(s => {
+      const pulse = Math.sin(t * 1.2 + s.phase);
+      const r = Math.max(0.3, s.baseR + pulse * 1.2);
+      const alphaFlicker = Math.sin(t * 2.5 + s.alphaPhase);
+      const alpha = 0.4 + alphaFlicker * 0.35;
+
+      // Glow
+      const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r * 3);
+      grad.addColorStop(0, 'rgba(107,179,240,' + (alpha * 0.5) + ')');
+      grad.addColorStop(1, 'rgba(107,179,240,0)');
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, r * 3, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(107,179,240,' + alpha + ')';
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
 // ===== NAV SCROLL EFFECT =====
 window.addEventListener('scroll', () => {
